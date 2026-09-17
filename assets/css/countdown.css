@@ -1,0 +1,133 @@
+/**
+ * Styles du compte à rebours.
+ *
+ * Les valeurs (couleurs, tailles, polices) sont pilotées par des
+ * variables CSS personnalisées, définies dynamiquement par le plugin
+ * PHP en fonction des réglages du BO (voir includes/class-jbc-assets.php).
+ * Les valeurs ci-dessous ne sont que des valeurs de secours (fallback)
+ * si jamais les variables ne sont pas injectées.
+ */
+
+.jbc-countdown {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--jbc-gap, 18px);
+
+    width: 100%;
+    margin: 0;
+    padding: var(--jbc-padding-v, 18px) 0;
+
+    box-sizing: border-box;
+
+    color: var(--jbc-accent, #ba0c2f);
+    background: var(--jbc-bg, #fcfbf6);
+
+    font-family: var(--jbc-base-font, "Helvetica Neue", Helvetica, Arial, sans-serif);
+}
+
+.jbc-countdown .jbc-countdown__unit {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: var(--jbc-min-width, 64px);
+}
+
+.jbc-countdown .jbc-countdown__number {
+    display: block;
+    margin: 0;
+
+    color: var(--jbc-accent, #ba0c2f);
+    font-family: var(--jbc-number-font, Georgia, "Times New Roman", serif);
+    font-size: var(--jbc-number-size, 56px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+}
+
+.jbc-countdown .jbc-countdown__label {
+    display: block;
+    margin-top: 10px;
+
+    color: var(--jbc-accent, #ba0c2f);
+    font-size: var(--jbc-label-size, 9px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.1em;
+}
+
+.jbc-countdown .jbc-countdown__divider {
+    display: block;
+    flex: 0 0 1px;
+
+    width: 1px;
+    height: var(--jbc-divider-height, 76px);
+
+    background: var(--jbc-accent, #ba0c2f);
+    opacity: 0.55;
+}
+
+/* Lien/texte affiché une fois le compte à rebours terminé. */
+.jbc-countdown .jbc-countdown__available {
+    display: none;
+    margin: 0;
+
+    color: var(--jbc-accent, #ba0c2f);
+    font-family: var(--jbc-number-font, Georgia, "Times New Roman", serif);
+    font-size: var(--jbc-available-size, 34px);
+    font-weight: 400;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: opacity 180ms ease;
+}
+
+.jbc-countdown .jbc-countdown__available:hover {
+    color: var(--jbc-accent, #ba0c2f);
+    opacity: 0.7;
+}
+
+/* État affiché une fois le temps écoulé. */
+.jbc-countdown.is-available .jbc-countdown__unit,
+.jbc-countdown.is-available .jbc-countdown__divider {
+    display: none;
+}
+
+.jbc-countdown.is-available .jbc-countdown__available {
+    display: block;
+}
+
+/* Version mobile. */
+@media (max-width: 600px) {
+    .jbc-countdown {
+        gap: var(--jbc-gap-m, 9px);
+        padding: var(--jbc-padding-v-m, 14px) 0;
+    }
+
+    .jbc-countdown .jbc-countdown__unit {
+        min-width: var(--jbc-min-width-m, 47px);
+    }
+
+    .jbc-countdown .jbc-countdown__number {
+        font-size: var(--jbc-number-size-m, 39px);
+    }
+
+    .jbc-countdown .jbc-countdown__label {
+        font-size: var(--jbc-label-size-m, 7px);
+        letter-spacing: 0.05em;
+    }
+
+    .jbc-countdown .jbc-countdown__divider {
+        height: var(--jbc-divider-height-m, 57px);
+    }
+
+    .jbc-countdown .jbc-countdown__available {
+        font-size: var(--jbc-available-size-m, 26px);
+    }
+}
